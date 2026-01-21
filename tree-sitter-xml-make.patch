@@ -1,0 +1,33 @@
+From 2128a0b249263e238d88cb894dad00c3168fea37 Mon Sep 17 00:00:00 2001
+From: Justin Bullard <justinMBullard@users.noreply.github.com>
+Date: Tue, 4 Mar 2025 09:59:29 -0500
+Subject: [PATCH] build(c): fix makefile
+
+---
+ Makefile          | 2 ++
+ common/common.mak | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/Makefile b/Makefile
+index e7663cd..caff61c 100644
+--- a/Makefile
++++ b/Makefile
+@@ -1,3 +1,5 @@
++TS ?= tree-sitter
++
+ all install uninstall clean:
+ 	$(MAKE) -C xml $@
+ 	$(MAKE) -C dtd $@
+diff --git a/common/common.mak b/common/common.mak
+index 9c08676..1659912 100644
+--- a/common/common.mak
++++ b/common/common.mak
+@@ -62,7 +62,7 @@ $(LANGUAGE_NAME).pc: ../bindings/c/$(LANGUAGE_NAME).pc.in
+ 		-e 's|@CMAKE_INSTALL_INCLUDEDIR@|$(INCLUDEDIR:$(PREFIX)/%=%)|' \
+ 		-e 's|@PROJECT_DESCRIPTION@|$(DESCRIPTION)|' \
+ 		-e 's|@CMAKE_PROJECT_HOMEPAGE_URL@|$(HOMEPAGE_URL)|' \
+-		-e 's|@CMAKE_INSTALL_PREFIX@|$(PREFIX)|'
++		-e 's|@CMAKE_INSTALL_PREFIX@|$(PREFIX)|'  $< > $@
+ 
+ $(PARSER): $(SRC_DIR)/grammar.json
+ 	$(TS) generate $^
