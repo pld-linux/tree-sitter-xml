@@ -20,6 +20,7 @@ BuildRequires:	gcc >= 6:4.7
 BuildRequires:	python3-devel >= 1:3.9
 BuildRequires:	python3-setuptools >= 1:42
 BuildRequires:	python3-wheel
+BuildRequires:	rpmbuild(macros) >= 1.714
 %endif
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
